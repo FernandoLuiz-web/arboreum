@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package arboreum;
+
+option go_package = "arboreum/api/gen;gen";
+
+service TwinService{
+    rpc ProcessPrompt(PromptRequest) returns (PromptResponse){}
+}
+
+message PromptRequest {
+    string prompt = 1;
+}
+
+message PromptResponse {
+    string response = 1;
+    string model_used = 2;
+    int32 status_code = 3;
+}
